@@ -9,6 +9,7 @@ import {
   Camera,
   CheckCircle2,
   ChevronDown,
+  Clock,
   Crown,
   Dumbbell,
   Flame,
@@ -137,6 +138,199 @@ function Badge({ children }: { children: ReactNode }) {
       </span>
       {children}
     </span>
+  );
+}
+
+function PhoneFrame({
+  children,
+  statusLabel = "Anvil",
+  className,
+}: {
+  children: ReactNode;
+  statusLabel?: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative mx-auto w-full max-w-[280px] rounded-[2.4rem] border-[10px] border-zinc-900 bg-zinc-900 p-0 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.04)_inset] dark:border-zinc-950 dark:shadow-[0_30px_60px_-20px_rgba(234,88,12,0.15),0_0_0_1px_rgba(255,255,255,0.04)_inset]",
+        className
+      )}
+    >
+      <div aria-hidden className="absolute -left-[12px] top-16 h-10 w-[3px] rounded-l bg-zinc-800 dark:bg-zinc-900" />
+      <div aria-hidden className="absolute -left-[12px] top-32 h-16 w-[3px] rounded-l bg-zinc-800 dark:bg-zinc-900" />
+      <div aria-hidden className="absolute -right-[12px] top-24 h-14 w-[3px] rounded-r bg-zinc-800 dark:bg-zinc-900" />
+
+      <div className="relative overflow-hidden rounded-[1.7rem] bg-white dark:bg-zinc-950">
+        <div aria-hidden className="absolute left-1/2 top-1.5 z-10 flex h-5 w-24 -translate-x-1/2 items-center justify-center rounded-full bg-zinc-900 dark:bg-black">
+          <div className="h-1 w-1 rounded-full bg-zinc-700 dark:bg-zinc-800" />
+        </div>
+
+        <div className="flex items-center justify-between px-5 pb-1 pt-2 text-[10px] font-semibold tabular-nums text-zinc-950 dark:text-white">
+          <span>9:41</span>
+          <span className="flex items-center gap-1 text-zinc-500">
+            <span className="block h-1.5 w-1.5 rounded-full bg-zinc-500" />
+            <span className="block h-1.5 w-2 rounded-full bg-zinc-500" />
+            <span className="block h-1.5 w-2.5 rounded-full bg-zinc-500" />
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between border-b border-zinc-100 px-4 pb-2 pt-1 dark:border-zinc-900">
+          <div className="flex items-center gap-1.5">
+            <div className="flex h-4 w-4 items-center justify-center rounded-sm bg-gradient-to-br from-orange-500 to-orange-700">
+              <Hammer className="h-2.5 w-2.5 text-white" strokeWidth={2.5} />
+            </div>
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
+              {statusLabel}
+            </span>
+          </div>
+          <div className="text-[10px] text-zinc-400 dark:text-zinc-600">●●●</div>
+        </div>
+
+        <div className="bg-white px-4 py-4 dark:bg-zinc-950">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SoloModeScreen() {
+  return (
+    <>
+      {/* Readiness + AI tag */}
+      <div className="mb-3 flex items-center justify-between">
+        <div>
+          <div className="text-[9px] uppercase tracking-widest text-zinc-400 dark:text-zinc-600">Today · AI-generated</div>
+          <div className="text-sm font-semibold text-zinc-950 dark:text-white">Pull Day — Block 3</div>
+        </div>
+        <div className="flex items-center gap-1 rounded-full bg-orange-600/10 px-2 py-1 text-[9px] font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-500">
+          <BrainCircuit className="h-2.5 w-2.5" />
+          AI
+        </div>
+      </div>
+
+      {/* Readiness score */}
+      <div className="mb-3 rounded-md border border-zinc-100 bg-zinc-50 p-2.5 dark:border-zinc-900 dark:bg-zinc-900/60">
+        <div className="flex items-center justify-between">
+          <span className="text-[9px] uppercase tracking-widest text-zinc-500">Readiness</span>
+          <span className="text-[9px] font-semibold text-emerald-500">82 · Green</span>
+        </div>
+        <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+          <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400" style={{ width: "82%" }} />
+        </div>
+      </div>
+
+      {/* Exercises with AI-suggested load */}
+      <div className="space-y-1.5">
+        {[
+          { name: "Deadlift", sets: "3 × 5 @ 140kg" },
+          { name: "Pull-ups", sets: "4 × 6" },
+          { name: "Barbell Row", sets: "4 × 8 @ 70kg" },
+        ].map((e) => (
+          <div key={e.name} className="flex items-center justify-between rounded-md bg-zinc-50 px-2.5 py-1.5 dark:bg-zinc-900/80">
+            <span className="text-[11px] font-medium text-zinc-950 dark:text-white">{e.name}</span>
+            <span className="text-[10px] text-zinc-500">{e.sets}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* AI coaching tip */}
+      <div className="mt-3 flex items-start gap-2 rounded-md border border-orange-600/20 bg-orange-600/5 p-2.5">
+        <Sparkles className="mt-0.5 h-3 w-3 flex-shrink-0 text-orange-600 dark:text-orange-500" />
+        <div className="text-[10px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+          Added +2.5kg to deadlift — last week&apos;s RPE hit 7.5. You&apos;re progressing.
+        </div>
+      </div>
+
+      {/* Macros row */}
+      <div className="mt-3 grid grid-cols-3 gap-1">
+        {[
+          { label: "Protein", val: "180g" },
+          { label: "Carbs", val: "320g" },
+          { label: "Fat", val: "85g" },
+        ].map((m) => (
+          <div key={m.label} className="rounded-md bg-zinc-50 px-2 py-1.5 text-center dark:bg-zinc-900/60">
+            <div className="text-[8px] uppercase tracking-widest text-zinc-500">{m.label}</div>
+            <div className="text-[10px] font-semibold text-zinc-950 dark:text-white">{m.val}</div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function CoachLinkedScreen() {
+  return (
+    <>
+      {/* Coach badge */}
+      <div className="mb-3 flex items-center justify-between">
+        <div>
+          <div className="text-[9px] uppercase tracking-widest text-zinc-400 dark:text-zinc-600">Today · Reviewed</div>
+          <div className="text-sm font-semibold text-zinc-950 dark:text-white">Pull Day — Block 3</div>
+        </div>
+        <div className="flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-1 text-[9px] font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+          <CheckCircle2 className="h-2.5 w-2.5" />
+          Coach ✓
+        </div>
+      </div>
+
+      {/* Coach note */}
+      <div className="mb-3 flex items-start gap-2 rounded-md border border-zinc-100 bg-zinc-50 p-2.5 dark:border-zinc-900 dark:bg-zinc-900/60">
+        <div className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-zinc-300 to-zinc-400 dark:from-zinc-700 dark:to-zinc-900">
+          <Users className="h-2.5 w-2.5 text-white" />
+        </div>
+        <div>
+          <div className="text-[9px] font-semibold text-zinc-950 dark:text-white">Coach M.</div>
+          <div className="text-[10px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+            Swapped trap bar for conventional — grip work focus.
+          </div>
+        </div>
+      </div>
+
+      {/* Exercises — with coach override marker */}
+      <div className="space-y-1.5">
+        {[
+          { name: "Deadlift", sets: "3 × 5 @ 135kg", overridden: true },
+          { name: "Pull-ups", sets: "4 × 6", overridden: false },
+          { name: "Barbell Row", sets: "4 × 8 @ 70kg", overridden: false },
+        ].map((e) => (
+          <div
+            key={e.name}
+            className={cn(
+              "flex items-center justify-between rounded-md px-2.5 py-1.5",
+              e.overridden
+                ? "bg-orange-600/5 ring-1 ring-orange-600/20"
+                : "bg-zinc-50 dark:bg-zinc-900/80"
+            )}
+          >
+            <div className="flex items-center gap-1.5">
+              <span className="text-[11px] font-medium text-zinc-950 dark:text-white">{e.name}</span>
+              {e.overridden && (
+                <span className="rounded-sm bg-orange-600/20 px-1 py-[1px] text-[8px] font-semibold uppercase text-orange-600 dark:text-orange-500">
+                  Coach
+                </span>
+              )}
+            </div>
+            <span className="text-[10px] text-zinc-500">{e.sets}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* AI suggestion (awaiting coach) */}
+      <div className="mt-3 flex items-start gap-2 rounded-md border border-zinc-200 bg-white p-2.5 dark:border-zinc-800 dark:bg-zinc-950">
+        <BrainCircuit className="mt-0.5 h-3 w-3 flex-shrink-0 text-orange-600 dark:text-orange-500" />
+        <div className="flex-1">
+          <div className="text-[10px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+            AI proposes: +2.5kg deadlift next session.
+          </div>
+          <div className="mt-1 flex items-center gap-1 text-[9px] text-zinc-500">
+            <Clock className="h-2.5 w-2.5" />
+            Pending coach review
+          </div>
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -636,7 +830,7 @@ function UseModes() {
         </div>
 
         <div className="mt-16 grid gap-6 lg:grid-cols-2">
-          {useModes.map(({ icon: Icon, tag, title, description, bullets }) => (
+          {useModes.map(({ icon: Icon, tag, title, description, bullets }, idx) => (
             <Card key={tag} className="relative p-8 md:p-10">
               <div className="mb-6 flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-md bg-orange-600/10 ring-1 ring-orange-600/30">
@@ -658,6 +852,13 @@ function UseModes() {
                   </li>
                 ))}
               </ul>
+
+              {/* Phone mock */}
+              <div className="mt-10">
+                <PhoneFrame statusLabel={idx === 0 ? "Anvil · Solo" : "Anvil + OnyxFit"}>
+                  {idx === 0 ? <SoloModeScreen /> : <CoachLinkedScreen />}
+                </PhoneFrame>
+              </div>
             </Card>
           ))}
         </div>
